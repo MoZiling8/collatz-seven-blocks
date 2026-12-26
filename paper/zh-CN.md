@@ -10,7 +10,7 @@
 
 $$
 z_j=T^{jb}(x),\qquad W_j=\epsilon_{jb}\epsilon_{jb+1}\cdots\epsilon_{(j+1)b-1},
-\qquad D_b(x)=|\{W_0,\ldots,W_6\}|.
+\qquad D_b(x)=|\lbrace W_0,\ldots,W_6\rbrace|.
 $$
 
 每个块保留前导零。只统计从 $`0,b,\ldots,6b`$ 开始的七个块。
