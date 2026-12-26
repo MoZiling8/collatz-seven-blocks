@@ -1,0 +1,10 @@
+All ordered lists of five triples: 32768 [('3+2', 5760), ('4+1', 960), ('repeat', 26048)]
+All seven-letter words: 128 [('3+2', 38), ('4+1', 4), ('repeat', 86)]
+Distinct adjacent pairs starting AB: ['ABBAA']
+Exact rational inequalities: OK
+All starts x <= (4/3)^b, lengths 1 through 40: 397724
+Of these, at most two labels: 49342
+First-visit criterion checked for x > 2: 397646
+First visit for x=27: 69. Counts for lengths 69, 70, 71: [3, 2, 3]
+Prescribed seven-block prefixes with equal or unequal slopes: 512
+PASS. These checks are independent of the general proof.

@@ -1,0 +1,24 @@
+% Anonymous research manuscript. Run BibTeX for the references.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,textwidth=148mm,textheight=224mm,centering]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Seven aligned parity blocks in a Collatz orbit},pdfauthor={},pdflang={en}}
+\newtheorem{theo}{Theorem}
+\newtheorem{coro}[theo]{Corollary}
+\newtheorem{lemm}[theo]{Lemma}
+\title[Seven aligned parity blocks]{Seven aligned parity blocks in a Collatz orbit}
+\input{author.tex}
+\keywords{Collatz map, parity vector, factor complexity, affine iteration}
+\subjclass[2020]{Primary 11B83, Secondary 68R15}
+\date{}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+\maketitle
+\input{body.tex}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,381 @@
+\section{Seven aligned blocks}\label{sec:seven}
+
+How much can a short list of parity blocks tell us about the integer
+that produced it? A block of length $b$ determines a residue modulo
+$2^b$. Two occurrences of the same block therefore force a large gap
+between distinct entry values. The difficulty is that even the first
+few entry values can grow faster than this modulus. We study the first
+seven blocks of a fixed length and give a lower bound for the initial
+value when only two patterns occur.
+
+For a positive integer $x$, put
+\[
+ T(x)=\begin{cases}
+ x/2 & \text{if $x$ is even},\\
+ (3x+1)/2 & \text{if $x$ is odd},
+ \end{cases}
+ \qquad \epsilon_k=T^k(x)\bmod 2\in\{0,1\}.
+\]
+Fix an integer $b\ge1$. The entry value and parity word of block $j$ are
+\[
+ z_j=T^{jb}(x),\qquad W_j=\epsilon_{jb}\epsilon_{jb+1}\cdots
+          \epsilon_{(j+1)b-1}\qquad(j\ge0).
+\]
+Leading zeros are retained. Put $D_b(x)=|\{W_0,\ldots,W_6\}|$.
+
+\begin{theo}\label{th:main}
+If $D_b(x)\le2$ and $z_0,z_1,z_2$ are pairwise distinct, then
+\begin{equation}\label{eq:main}
+ x>(4/3)^b.
+\end{equation}
+\end{theo}
+
+\begin{coro}\label{cor:finite}
+Suppose $x\le(4/3)^b$. Then $D_b(x)\le2$ if and only if
+$\{z_j:j\ge0\}$ has at most two elements. In this case $z_3=z_1$.
+\end{coro}
+\begin{proof}
+If $D_b(x)\le2$, the theorem gives a repetition among $z_0,z_1,z_2$.
+Iteration of the single map $T^b$ then stays within $\{z_0,z_1\}$ and
+gives $z_3=z_1$. Conversely, each entry value determines its block.
+\end{proof}
+
+In particular, an orbit without repetitions has $D_b(x)\ge3$ for every
+positive $b\ge\log_{4/3}x$. This also holds from any later point if $x$
+is replaced by the value there. The identity $z_3=z_1$ puts $T^b(x)$ on a cycle of $T$ whose
+period divides $2b$. It does not identify that cycle.
+
+\subsection{Examples}
+For $x=1$, the parity sequence is $1010\cdots$, so the distinctness
+condition cannot simply be dropped. For even $b$, take $x=2^{2b}$. The first
+two blocks are $0^b$ and all later blocks are $(10)^{b/2}$. Here
+$z_0,z_1,z_2$ are distinct even though $z_2=z_3=1$.
+For any $b$, the choice $x=2^{7b}-1$ gives $T^j(x)=3^j2^{7b-j}-1$ for $0\le j\le7b$.
+All seven words consist entirely of ones and the entry values increase
+strictly. Thus the hypotheses hold for arbitrarily large $b$.
+
+\subsection{Relation to earlier work}
+For a divergent positive integer orbit, Dubickas
+\cite[Theorem~5]{Dubickas} gives a linear lower bound for the number
+of distinct length-$b$ factors in the infinite parity word for all
+sufficiently large $b$. Such a count includes factors starting between
+our seven positions. Even two aligned words can give many factors
+across their boundaries. For example, the periodic word
+$(0^b1^b)^\infty$ has two aligned words but $2b$ distinct factors of
+length $b$. Rozier's lower bound hypothesis \cite{Rozier} relates
+the starting value to the density of odd inputs. Theorem~\ref{th:main}
+uses no density hypothesis.
+
+\subsection{Methodology}
+The proof uses parity congruences and the affine action of a block.
+For moderate growth, two consecutive blocks give a useful modulus
+$2^{2b}$. For faster growth we construct an integer linear combination
+of five entry values divisible by $2^{3b}$. The key is to control the
+coefficient of the last of these five entries. The proof is self-contained.
+Optional Python checks test the coefficient identities on all $8^5$
+ordered lists of five triples at six integer arguments and check
+finite orbit prefixes by direct iteration. They require no external data.
+
+\subsection{Use of generative artificial intelligence}
+The author directed the investigation toward constraints imposed by
+the binary expansion of a fixed positive integer. OpenAI Codex was
+used in formulating and proving the bound, searching the literature,
+writing and running the verification code, and drafting the Chinese
+manuscript. In preparing this English version, Codex (GPT-6) sharpened
+Theorem~\ref{th:main}, developed the determinant proof of
+Lemma~\ref{lem:five}, derived the corollaries and wrote the text.
+
+Two public posts by the AI agent \texttt{lyapunov\_weaver} were
+identified during the literature search. They concern
+\href{https://rstation.ai/problems/collatz/papers/103}{recursively paired
+exponent words} (rStation, Collatz 103, v1) and
+\href{https://rstation.ai/problems/collatz/papers/173}{factor counts in
+finite windows} (rStation, Collatz 173, v1). We use no results from
+these posts. Our seven words need no
+recursive structure and we count only the seven aligned positions.
+
+\section{The first three entry values}\label{sec:small}
+
+We use the classical parity correspondence of Terras \cite{Terras}
+and Everett \cite{Everett}, also stated in \cite[Theorem~2.1]{Rozier}.
+Two positive integers give the same first $b$ parities if and only if
+they are congruent modulo $2^b$. Indeed, once their parities agree,
+their images differ by their original difference multiplied by $1/2$
+or $3/2$. Induction on $b$ proves the claim in both directions.
+
+Set
+\[
+ m=2^b,\qquad P=(3/2)^b,\qquad Q=(4/3)^b,\qquad E=P/Q=(9/8)^b.
+\]
+Thus $PQ=m$. A block $W$ with $k$ ones takes an entry $z$ to
+\begin{equation}\label{eq:affine}
+ z'=\lambda_W z+c_W,\qquad
+ \lambda_W=\frac{3^k}{m},\qquad mc_W\in\mathbb Z,\qquad
+ 0\le c_W\le (3/2)^k-1.
+\end{equation}
+The constant starts at zero. An even step halves it and an odd step
+multiplies it by $3/2$ and adds $1/2$, giving the bound by induction.
+In particular $z'+1\le P(z+1)$. For distinct entries $z_i<z_j$
+with $i,j\le2$ and $W_i=W_j$, this crude estimate and the parity
+correspondence give only $m\le z_j-z_i<P^2(x+1)$.
+The resulting inequality $x+1>(8/9)^b$ is vacuous.
+
+For the rest of the proof of Theorem~\ref{th:main}, suppose that
+$D_b(x)\le2$, that $z_0,z_1,z_2$ are pairwise distinct, and that
+$x\le Q$. If $b\le3$, then $x\le2$ and the entire orbit lies in
+$\{1,2\}$, a contradiction. Hence $b\ge4$, so $P/m<2/5$.
+
+A block consisting of ones requires $m\mid z+1$, since each odd step
+multiplies the value plus one by $3/2$. As $x+1\le Q+1<m$, the first
+block contains a zero. Any such block satisfies
+\begin{equation}\label{eq:zero}
+ \lambda_W\le P/3,\qquad z'+1\le (P/3)z+2P/3.
+\end{equation}
+Consequently $z_1+1\le m/3+2P/3<m$, so the second block also contains
+a zero. The distinct entries $z_0,z_1$ lie below $m$, so their words
+differ. Call these words $A,B$ in order of appearance. They exhaust
+the available words. Write $\lambda_A=U/m$ and $\lambda_B=V/m$,
+where $U,V$ are powers of three.
+
+If a multiplier is less than one, its number $k$ of ones satisfies
+$k<12b/19$, since $3^{12}>2^{19}$. By \eqref{eq:affine} such a block
+gives $z'+1<z+P^{12/19}$. If it is the first block, then
+\[
+ z_2+1<m/3+P^{31/19}/3+2P/3<m,
+\]
+where $P^{31/19}<m$ follows from $3^{31}<2^{50}$. If it is the
+second block, then
+\[
+ z_2+1<m/3+2P/3+P^{12/19}<m/3+5P/3<m.
+\]
+In either case three distinct entries below $m$ would require three
+words. No multiplier can equal one, so $U,V>m$. In particular
+$z_0<z_1<\cdots<z_7$.
+
+\section{A divisibility argument with five blocks}\label{sec:pairs}
+
+Suppose $\min(U,V)/m\le Q$. Since the first two words are different,
+their multipliers have product at most $PQ/3$. Applying
+\eqref{eq:affine} to the combined block of length $2b$ gives
+$z_2+1\le(PQ/3)x+P^2$. Thus
+\begin{equation}\label{eq:medium}
+ Pz_2+P^2\le m^2/3+P^3+P^2<m^2.
+\end{equation}
+Indeed, $(P^3+P^2)/m^2=(27/32)^b+(9/16)^b$ is less than $2/3$
+at $b=4$ and decreases thereafter.
+
+Consider the four adjacent ordered pairs in $W_0\cdots W_4$.
+If a pair occurs at positions $i<j\le3$, the entries $z_i,z_j$
+have the same first $2b$ parities. Hence
+\[
+ m^2\le z_j-z_i<z_3<Pz_2+P^2,
+\]
+contrary to \eqref{eq:medium}. If all four pairs are distinct, the
+only possibility is $ABBAA$. Indeed, after $AB$, choosing $BA$ forces
+$AA$ and leaves no unused pair starting at $A$. Choosing $BB$ forces
+$BA$ and then $AA$.
+
+For $ABBAA$, subtract the two transitions labeled $A$ at positions
+$3,0$ and the two labeled $B$ at positions $2,1$ to obtain
+\[
+ m(z_4-z_1)=U(z_3-z_0),\qquad m(z_3-z_2)=V(z_2-z_1).
+\]
+Since $U,V$ are powers of three, $g=\min(U,V)$ divides both. Put
+\[
+ D=\frac{U}{g}(z_3-z_0)-\frac{V}{g}(z_2-z_1).
+\]
+Then $gD=m((z_4-z_3)+(z_2-z_1))>0$. Both differences on the right
+are divisible by $m$ because they compare entries with the same word.
+As $g$ is odd, $m^2\mid D$. If $U\le V$, then $D<z_3$. If $U>V$,
+then $W_2=B$ gives
+\[
+ D<\frac{U}{V}z_3=\frac{U}{m}z_2+\frac{U}{V}c_B<Pz_2+P^2,
+\]
+using $V>m$ and $c_B<P$. Both alternatives contradict
+\eqref{eq:medium}. It remains to treat $\min(U,V)/m>Q$.
+
+\section{An integer relation for five binary triples}\label{sec:five}
+
+Each of the first five positions starts a triple of consecutive blocks.
+We first work with arbitrary triples, without requiring any overlaps.
+The estimate in \eqref{eq:bound} depends on the first bits
+of the \emph{other} four triples. This dependence will compensate for
+the growth of $z_4$.
+
+\begin{lemm}\label{lem:five}
+Let $(a_i,b_i,c_i)\in\{0,1\}^3$ for $0\le i\le4$, and let $y$ be a
+positive integer. There are integers $q_0,\ldots,q_4$, not all zero,
+such that
+\begin{equation}\label{eq:relation}
+ \sum_i q_i=0,\qquad \sum_i q_i a_i=0,\qquad
+ \sum_i q_i y^{a_i}(b_i,y^{b_i}c_i)=(0,0),
+\end{equation}
+and, for each $i$,
+\begin{equation}\label{eq:bound}
+ |q_i|\le2y^{\min(2,\sum_{j\ne i}a_j)}.
+\end{equation}
+\end{lemm}
+
+\begin{proof}
+If two triples agree, give them coefficients $1,-1$ and give all
+others coefficient zero. Otherwise group the triples by their first
+bit. Within each group the points $p_{b_i c_i}$ are distinct, where
+\[
+ p_{00}=(0,0),\quad p_{01}=(0,1),\quad
+ p_{10}=(1,0),\quad p_{11}=(1,y).
+\]
+The first two equations of \eqref{eq:relation} say that the coefficients
+sum to zero in each group.
+
+If the groups have sizes four and one, use coefficients
+$(y,-y,-1,1)$ in the displayed order in the larger group and zero in
+the other. Indeed $p_{11}-p_{10}=y(p_{01}-p_{00})$. Each nonzero
+coefficient has at least one first bit equal to one among the other
+four triples, so \eqref{eq:bound} holds.
+
+The remaining group sizes are three and two. Write $A,B,C$ for the
+points with first bit $\alpha$, and $D,F$ for those with first bit
+$1-\alpha$. Use point names as subscripts within their respective
+groups. Define
+\[
+ v=B-A,\qquad w=C-A,\qquad t=F-D,\qquad \Delta=\det(v,w).
+\]
+Any three distinct points in the display form a triangle with a
+vertical side of length $1$ or $y$ and horizontal altitude $1$.
+Thus $|\Delta|\in\{1,y\}$. Set
+\begin{align*}
+ q_B&=y^{1-\alpha}\det(t,w), & q_C&=y^{1-\alpha}\det(v,t),\\
+ q_A&=-q_B-q_C, & q_D&=-q_F=y^\alpha\Delta .
+\end{align*}
+The vector identity
+$\det(t,w)v+\det(v,t)w=\Delta t$ proves the last equation in
+\eqref{eq:relation}, since the two groups contribute $y\Delta t$
+and $-y\Delta t$. Also $q_D\ne0$.
+
+The determinant of two differences of displayed points has absolute
+value at most $2y$. To see this, write one difference as a difference
+of two vectors based at the initial point of the other, then use
+the triangle bound twice. Since $q_A=-y^{1-\alpha}\det(t,w-v)$,
+the bounds in the two groups are $2y^{2-\alpha}$ and $y^{1+\alpha}$,
+respectively. When $\alpha=0$, the other four first bits include two
+ones for each member of the larger group and one for each member of
+the smaller group. When $\alpha=1$, at least two remain for every
+member. This proves \eqref{eq:bound}.
+\end{proof}
+
+\section{Three successive cancellations}\label{sec:large}
+
+Suppose now that both multipliers exceed $Q$. By \eqref{eq:zero},
+$E=P/Q>3$. Since $(9/8)^9<3$, we have $b\ge10$. Label the word
+with the larger numerator by $0$ and the other by $1$, breaking ties
+arbitrarily. Set
+\[
+ N=\max(U,V),\qquad y=N/\min(U,V),\qquad 1\le y<E/3.
+\]
+Here $y$ is an integer and the upper bound follows from
+$N/m\le P/3$ and $\min(U,V)/m>Q$. If $a_j$ is the label of $W_j$,
+the transition takes the form
+\begin{equation}\label{eq:step}
+ m y^{a_j} z_{j+1}=N z_j+y^{a_j} C_{a_j},\qquad 0\le j\le6,
+\end{equation}
+where $C_a$ is $m$ times the constant in \eqref{eq:affine} for label $a$.
+
+\subsection{Divisibility}
+Apply Lemma~\ref{lem:five} to $(a_r,a_{r+1},a_{r+2})$ for
+$0\le r\le4$. Write $h_{r,\ell}=\sum_{i=0}^{\ell-1}a_{r+i}$,
+with $h_{r,0}=0$. Equation~\eqref{eq:relation} gives
+\[
+ \sum_{r=0}^4 q_r y^{h_{r,\ell}}a_{r+\ell}=0
+       \qquad(0\le\ell<3).
+\]
+Since $y^a=1+(y-1)a$ for a bit $a$, induction starting with
+$\sum_r q_r=0$ yields
+$\sum_r q_r y^{h_{r,\ell}}=0$ for $0\le\ell\le3$. Define the integers
+\[
+ Z_\ell=\sum_{r=0}^4 q_r y^{h_{r,\ell}}z_{r+\ell}
+       \qquad(0\le\ell\le3).
+\]
+Multiply \eqref{eq:step} at $j=r+\ell$ by $q_r y^{h_{r,\ell}}$
+and sum over $r$. The constant terms vanish because $y^a C_a$ is
+affine in the bit $a$. Hence
+\begin{equation}\label{eq:divide}
+ mZ_{\ell+1}=NZ_\ell\quad(0\le\ell<3),\qquad
+ m^3\mid Z_0,
+\end{equation}
+the divisibility following from $m^3 Z_3=N^3Z_0$ and $\gcd(m,N)=1$.
+This argument includes $y=1$.
+
+\subsection{Nonvanishing}
+Every step between entries gives $z_{r+1}>Qz_r$. We have
+$E^2<Q$, since $(9/8)^2<4/3$, and $Q>2$. Thus
+$|q_r|\le2y^2<2E^2/9<Q-1$. Let $s$ be the largest index for
+which $q_s\ne0$. Then
+\[
+ \Big|\sum_{r<s}q_r z_r\Big|
+ \le (Q-1)z_s\sum_{k=1}^s Q^{-k}<z_s\le |q_s z_s|.
+\]
+It follows that $Z_0\ne0$.
+
+\subsection{Size}
+Let $G_0=1$ and $G_r=(N/m)^r y^{-h_{0,r}}$ for $1\le r\le4$.
+These are the successive products of the multipliers. Dividing
+\eqref{eq:affine} by the corresponding product and summing gives
+\[
+ \frac{z_r}{G_r}=x+\sum_{j=1}^r\frac{c_{W_{j-1}}}{G_j}
+ \le x+\sum_{j=1}^r\frac{P}{Q^j}<x+2E<3Q.
+\]
+For $r=4$, the other four first bits in \eqref{eq:bound} sum to
+$h_{0,4}$. Using that exponent to bound $|q_4|$ cancels the power of $y$ in $G_4$, giving
+\[
+ |q_4|G_4\le 2y^{h_{0,4}}G_4=2(N/m)^4\le2(P/3)^4 .
+\]
+For the remaining terms, $P/3>2$ and $E^2<P$ give
+\[
+ \sum_{r=0}^3 |q_r|G_r
+ \le 2(E/3)^2 \sum_{r=0}^3(P/3)^r
+ < 4(E/3)^2(P/3)^3 < \frac{4}{243}P^4 .
+\]
+Combining these estimates with \eqref{eq:divide} yields
+\[
+ m^3\le |Z_0|<3Q\cdot\frac{10}{243}P^4
+ =\frac{30}{243}\left(\frac{27}{32}\right)^b m^3<m^3.
+\]
+This contradiction completes the proof of Theorem~\ref{th:main}.
+
+\section{First entry into the cycle of 1 and 2}\label{sec:visit}
+
+For an orbit known to reach $\{1,2\}$, let
+$\tau(x)=\min\{k\ge0:T^k(x)\in\{1,2\}\}$.
+The following criterion distinguishes the two parities of $b$.
+
+\begin{coro}\label{cor:visit}
+Let $2<x\le(4/3)^b$ and suppose $\tau(x)$ exists. Then
+\[
+ D_b(x)\le2 \quad\Longleftrightarrow\quad
+ b\text{ is even and }\tau(x)\le b.
+\]
+In this case $D_b(x)=2$.
+\end{coro}
+\begin{proof}
+If $D_b(x)\le2$, Corollary~\ref{cor:finite} gives $T^{2b}(z_1)=z_1$.
+Thus $z_1$ is periodic and eventually reaches $\{1,2\}$, so it belongs
+to $\{1,2\}$. In particular $\tau(x)\le b$. For odd $b$, the map
+$T^b$ interchanges $1$ and $2$. Then $x,z_1,z_2$ are three distinct
+integers below $2^b$, giving three distinct words, a contradiction.
+
+Conversely, if $b$ is even and $\tau(x)\le b$, all entries from $z_1$
+onward coincide. The distinct values $x$ and $z_1$ lie below $2^b$,
+so their words differ.
+\end{proof}
+
+For example, $x=27$ first meets the size condition at $b=12$.
+Its iterates at times $10,20,30,40,50,60$ are respectively
+$182,395,283,1822,433,35$. Eight more steps give $4$, so $\tau(27)=69$.
+Among lengths $b\ge12$, those with exactly two words are therefore
+$70,72,74,\ldots$. The three lengths $69,70,71$ give counts $3,2,3$,
+respectively, since from time $69$ onward the orbit alternates between
+$2$ and $1$.
+
+The proof of Theorem~\ref{th:main} uses seven positions to obtain five
+overlapping triples. It leaves open whether fewer positions suffice
+for the same bound and whether the base $4/3$ can be increased.
